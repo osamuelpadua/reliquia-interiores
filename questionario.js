@@ -339,7 +339,7 @@ form.addEventListener('submit', ev => {
     enviarParaCRM({
       nome: dados.nome,
       whatsapp: dados.whatsapp,
-      email: dados.email || null,
+      email: dados.email || '', // a coluna não aceita null: vazio é "sem e-mail"
       origem: origemDaVisita(),
       campanha: campanhaDaVisita(),
       pagina_origem: 'Site institucional',
