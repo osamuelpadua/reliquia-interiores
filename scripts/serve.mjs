@@ -21,7 +21,7 @@ createServer(async (request, response) => {
       return;
     }
     const file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
-    const isPublic = ['index.html', 'style.css', 'script.js', 'site.config.js'].includes(segments[0]) || segments[0] === 'assets' || pathname === '/';
+    const isPublic = ['index.html', 'style.css', 'script.js', 'questionario.js', 'site.config.js'].includes(segments[0]) || segments[0] === 'assets' || pathname === '/';
     if (!file.startsWith(root + sep) || !isPublic || !(await stat(file)).isFile()) {
       response.writeHead(404).end('Not found');
       return;

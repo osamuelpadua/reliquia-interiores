@@ -1,4 +1,4 @@
-import { siteConfig } from './site.config.js?v=2';
+import { siteConfig } from './site.config.js?v=3';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileLayout = window.matchMedia('(max-width: 699px)');

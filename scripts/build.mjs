@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 const destination = resolve('dist');
 await rm(destination, { recursive: true, force: true });
 await mkdir(destination, { recursive: true });
-for (const file of ['index.html', 'style.css', 'script.js', 'site.config.js', '.htaccess']) {
+for (const file of ['index.html', 'style.css', 'script.js', 'questionario.js', 'site.config.js', '.htaccess']) {
   await copyFile(file, resolve(destination, file));
 }
 for (const folder of ['assets', 'bio']) {
