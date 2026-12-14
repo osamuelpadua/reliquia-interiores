@@ -1,12 +1,15 @@
-import { copyFile, cp, mkdir, readdir, stat } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readdir, rm, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const destination = resolve('dist');
+await rm(destination, { recursive: true, force: true });
 await mkdir(destination, { recursive: true });
-for (const file of ['index.html', 'style.css', 'script.js', 'site.config.js']) {
+for (const file of ['index.html', 'style.css', 'script.js', 'site.config.js', '.htaccess']) {
   await copyFile(file, resolve(destination, file));
 }
-await cp('assets', resolve(destination, 'assets'), { recursive: true });
+for (const folder of ['assets', 'bio']) {
+  await cp(folder, resolve(destination, folder), { recursive: true });
+}
 async function size(directory) {
   let bytes = 0;
   for (const item of await readdir(directory, { withFileTypes: true })) {

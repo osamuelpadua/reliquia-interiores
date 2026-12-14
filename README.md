@@ -47,15 +47,27 @@ A foto do hero não anima a opacidade: ela só faz o zoom, e um véu escuro por 
 
 ## Contato
 
-O `whatsappNumber` em `site.config.js` usa o telefone fixo da loja, (33) 3271-5363, no formato país + DDD + número, somente dígitos. Com ele preenchido, os CTAs abrem uma conversa no WhatsApp com a mensagem de `whatsappMessage`. Se o campo ficar vazio, os CTAs voltam a levar ao contato da própria página.
+O `whatsappNumber` em `site.config.js` usa o WhatsApp das consultoras, (33) 8432-5404, no formato país + DDD + número, somente dígitos. Com ele preenchido, os CTAs abrem uma conversa no WhatsApp com a mensagem de `whatsappMessage`. Se o campo ficar vazio, os CTAs voltam a levar ao contato da própria página.
 
 O telefone fixo e o endereço do rodapé são os dados reais da loja e ficam no `index.html`: o telefone é um link `tel:` e não muda quando o WhatsApp é configurado. O endereço abre no Google Maps pelo `mapsUrl` de `site.config.js`.
 
-O Instagram usa o perfil que aparece na referência. A barra final do rodapé traz, no lugar dos ícones de redes sociais, o crédito "Design e Desenvolvimento" com a logo de Samuel Pádua (`assets/svg/logo-samuel.svg`), em opacidade reduzida.
+O Instagram usa o perfil que aparece na referência. A barra final do rodapé traz só o aviso de direitos, centralizado.
 
 Os depoimentos são avaliações reais do Google Meu Negócio da loja, transcritas sem alterações. Foram selecionadas 12 avaliações positivas; ficaram de fora reclamações, comentários sobre preço, a avaliação de uma funcionária e uma pergunta. O botão "Ver todas as avaliações no Google" leva ao perfil completo. Para trocar ou incluir depoimentos, edite os `article.testimonial-card` no `index.html`: o carrossel calcula as páginas e os pontos sozinho.
 
 A indicação de 41 anos foi mantida como apresentada no PDF e não é um dado verificado. Substitua-a pelo dado real quando disponível.
+
+## Publicação
+
+O site está em produção em https://reliquiainteriores.com.br, na Hostinger. Os arquivos ficam em `domains/reliquiainteriores.com.br/public_html`, acessível pelo atalho SSH `reliquia` do `~/.ssh/config` (chave `~/.ssh/reliquia_hostinger`).
+
+Além da landing page, a produção tem:
+
+- `bio/`: página de links da bio do Instagram, com destinos em `bio/bio.config.js`.
+- `.htaccess`: força HTTPS, manda endereços antigos do WordPress para a página inicial e define o cache.
+- Google Tag Manager (`GTM-T5MZ47H4`) escrito direto no `<head>` e no início do `<body>` de `index.html` e `bio/index.html`. O `gtmId` de `site.config.js` só registra o ID.
+
+`npm run build` copia tudo isso para `dist/`. Ao mudar CSS ou JS, aumente o `?v=` nas referências do `index.html` e do `script.js` para o navegador não usar a versão em cache.
 
 ## Verificação
 
