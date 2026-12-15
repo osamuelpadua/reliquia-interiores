@@ -19,16 +19,17 @@ const whatsappNumber = (siteConfig.whatsappNumber || '').replace(/\D/g, '');
 /* Os mesmos nomes de "Ambientes" do CRM (PRODUTOS em crm-data.js):
    o lead chega já etiquetado, sem ninguém redigitar. */
 const AMBIENTES = [
-  'Cozinha planejada',
-  'Closet',
-  'Dormitório planejado',
-  'Home office',
-  'Living e painel de TV',
-  'Banheiro planejado',
-  'Lavanderia e área gourmet',
-  'Apartamento completo',
   'Móveis soltos e estofados',
-  'Decoração e iluminação',
+  'Sala de TV',
+  'Sala de visita',
+  'Sala de jantar',
+  'Móveis para quarto',
+  'Casa ou apartamento completo',
+  'Área gourmet',
+  'Peças decorativas',
+  'Home office',
+  'Área comercial e consultórios',
+  'Corporativo',
 ];
 
 /* O momento define a prioridade no CRM: quem está com obra ou mudança
